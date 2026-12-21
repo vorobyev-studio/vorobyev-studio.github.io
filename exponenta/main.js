@@ -1,4 +1,4 @@
-import {renderRecipes} from './recipes.js?v=4.2'
+import {renderRecipes} from './recipes.js?v=4.5'
 import {FLAVORS as F} from './flavors.js'
 const $=s=>document.querySelector(s), el=id=>$('#'+id), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const img=i=>'<img alt="" src="'+F[i].img+'">'

@@ -111,7 +111,7 @@ summary:hover svg,details[open] svg{transform:translateY(-5%) rotate(6deg) scale
   transform: none;
   filter: none;
 }
-#mango-bowl img { object-position: center 78%; }
+#recipe-oats img { object-position: center 14%; }
 .recipe p { padding: 0 12px 12px; }
 .recipe .photo-credit { color: #67546d; font-size: 12px; }
 .photo-credit a { text-decoration: underline; text-underline-offset: .2em; }

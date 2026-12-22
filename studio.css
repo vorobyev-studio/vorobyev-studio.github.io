@@ -118,3 +118,21 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   html { scroll-behavior: auto; }
   .pack { transition: none; }
 }
+
+.work article + article { margin-top:clamp(24px, 3vw, 44px); }
+.bonbon-image { overflow:hidden; aspect-ratio:1.57; background:#efbdb9; }
+@media (min-width:761px) {
+  .composition { align-items:start; }
+  .intro { position:sticky; top:48px; margin-top:clamp(38px, 6vw, 104px); }
+}
+@media (min-width:761px) and (max-width:1080px) {
+  .case-details { flex-direction:column; align-items:start; gap:4px; }
+}
+
+.bonbon-cover { display:block; width:100%; height:100%; object-fit:cover; object-position:80% 34%; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .bonbon-cover { transition:transform .55s cubic-bezier(.18,.75,.22,1); }
+  .bonbon:hover .bonbon-cover, .bonbon:focus-visible .bonbon-cover { transform:scale(1.04); }
+}
+.bonbon h3 { display:inline; }
+.concept { display:inline-block; margin-left:8px; color:var(--muted); font-size:.8rem; vertical-align:middle; }

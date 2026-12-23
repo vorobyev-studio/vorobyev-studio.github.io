@@ -134,11 +134,30 @@ dialog::backdrop{background:#120c17a8}
 @media(max-width:390px){.brand{font-size:13px;gap:5px;max-width:110px}.bar .button{font-size:12px;padding:0 9px}.actions .button,.actions .quiet{font-size:13px;padding:0 8px}.actions{gap:4px}}
 
 .bonbon { background:#efbdb9; }
-.bonbon .bonbon-cover { position:absolute; inset:0; }
 .bonbon:after { background:linear-gradient(transparent,#55222366); }
 
-.bonbon-cover { display:block; width:100%; height:100%; object-fit:cover; object-position:80% 34%; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .bonbon-cover { transition:transform .55s cubic-bezier(.18,.75,.22,1); }
-  .bonbon:hover .bonbon-cover, .bonbon:focus-visible .bonbon-cover { transform:scale(1.04); }
+.story{display:grid;grid-template-columns:1fr 1.17fr auto;align-items:start;gap:4%;padding:32px 0 0}
+.story h3,.follow dt{font:800 clamp(20px,1.8vw,25px)/1.2 Display,Montserrat,sans-serif;letter-spacing:-.03em}
+.story p,.follow dd{color:#514e50;font-size:17px;line-height:1.5}
+.story p{margin-top:10px}
+.story .button{align-self:center}
+.follow{background:#f3eae4;border-radius:26px;padding:clamp(28px,5vw,64px) 7%}
+.follow dl{margin:0 auto 32px}
+.follow dl div{display:grid;grid-template-columns:38% 1fr;gap:4%;padding:24px 0;border-top:1px solid #d6c6bc}
+.follow dd{margin:0}
+.follow a{display:flex;width:fit-content;margin:auto}
+@media(max-width:980px){
+.story{grid-template-columns:1fr 1fr;gap:24px}
+.story .button{grid-column:1/-1;justify-self:center}
+}
+@media(max-width:760px){
+.story,.follow dl div{grid-template-columns:1fr}
+.story{padding-top:24px;gap:20px}
+.story p,.follow dd{font-size:16px}
+.story p{margin-top:6px}
+.follow{padding:32px 6%}
+.follow .lead{font-size:16px}
+.follow dl div{gap:8px;padding:18px 0}
+.follow dl{margin-bottom:8px}
+.follow dt{overflow-wrap:anywhere}
 }

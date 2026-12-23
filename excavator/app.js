@@ -11,21 +11,80 @@ function draw(){
 }
 addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw()
 const w=q('#w'),d=q('#d'),models=[['Wacker Neuson ET24',1400,2600],['JCB 8030',1652,3120],['Airman AX-50',2000,4000]],met=n=>(n/1000).toLocaleString('ru')+' м'
+let selected=-1,manual=false,shifts=1,previous=-1
+const money=n=>n.toLocaleString('ru')+' ₽'
+const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
+const animate=(el,frames,duration)=>{if(motion())el.animate(frames,{duration,easing:'ease-out'})}
+const dims=()=> 'Въезд '+met(w.value*10)+' · траншея '+met(d.value*10)
 function update(){
-const width=w.value*10,depth=d.value*10,ok=models.filter(a=>a[1]<width&&a[2]>=depth),a=ok[0]||models.find(a=>a[2]>=depth)||models[2],x=width*.073,y=a[1]*.073
-q('#wo').textContent=met(width);q('#do').textContent=met(depth)
-w.setAttribute('aria-valuetext',met(width));d.setAttribute('aria-valuetext',met(depth))
-q('#status').textContent=ok.length?'По размерам · '+ok.length+' из 3':'Нет совпадений'
-q('#name').textContent=ok.length?a[0]+(ok.length>1?' +'+(ok.length-1):''):'Нужен ручной подбор'
-q('#machine').setAttribute('transform','translate(250 288) scale('+y/104+') translate(-250 -288)')
-q('#walls').setAttribute('d','M'+(250-x)+' 287V66H18M'+(250+x)+' 287V66H482')
-q('#dims').setAttribute('d','M'+(250-x)+' 57V34v9h'+2*x+'v-9 23')
-q('#size').setAttribute('d','M'+(250-y)+' 298v20-9h'+2*y+'v9-20')
-q('#opening').textContent='Проезд '+met(width);q('#bodywidth').textContent=(ok.length?'':'Для сравнения · ')+a[0]+' / '+met(a[1])
-q('#params').textContent='Въезд '+met(width)+' · траншея '+met(depth)
-q('#rows').innerHTML=models.map(([name,b,h])=>{
-let why=[];if(b>=width)why.push('нет запаса по ширине');if(h<depth)why.push('не хватает глубины')
-return '<div><b>'+name+'</b>Ширина '+met(b)+' · глубина до '+met(h)+'<br>'+(why.length?why.join(', '):'Проходит предварительный отбор')+'</div>'}).join('')
+ const width=w.value*10,depth=d.value*10,x=width*.073
+ const problems=models.map(([,b,h])=>[b>=width?'Нет запаса по ширине':'',h<depth?'Недостаточно глубины':''].filter(Boolean))
+ const ok=models.map((_,i)=>i).filter(i=>!problems[i].length)
+ if(!ok.includes(selected))manual=false
+ if(!manual)selected=ok.at(-1)??-1
+ const idx=selected<0?Math.max(0,models.findLastIndex(a=>a[1]<width)):selected
+ const a=models[idx],y=a[1]*.073
+ q('#wo').textContent=met(width);q('#do').textContent=met(depth)
+ w.setAttribute('aria-valuetext',met(width));d.setAttribute('aria-valuetext',met(depth))
+ q('#status').textContent=ok.length?'По размерам · '+ok.length+' из 3':'Нет совпадений'
+ q('#name').textContent=ok.length?a[0]:'Нужен ручной подбор'
+ const hint=ok.length?(manual?'Вы выбрали модель в каталоге. ':'Показана самая широкая из подходящих моделей. ')+'Разница по ширине — '+(width-a[1])+' мм. Запас для манёвра нужно проверить.':a[0]+' для сравнения. '+problems[idx].join('. ')+'. Можно запросить подбор у диспетчера.'
+ q('#advice').textContent=hint
+ q('.result a').href=ok.length?'#fleet':'#estimate'
+ q('.result a').textContent=ok.length?'Сравнить модели ↓':'Запрос на подбор ↓'
+ const machine=q('#machine')
+ machine.setAttribute('transform','translate(250 288) scale('+y/104+' '+(idx===0 ? .92 : 1)+') translate(-250 -288)')
+ if(previous!==idx){
+   machine.querySelector('use').setAttribute('href','#m'+idx)
+   animate(machine,[{opacity:.15},{opacity:1}],330)
+   animate(q('#name'),[{transform:'translateY(7px)',opacity:.2},{transform:'none',opacity:1}],270)
+   previous=idx
+ }
+ q('#walls').setAttribute('d','M'+(250-x)+' 287V66H18M'+(250+x)+' 287V66H482')
+ q('#walls').style.stroke=width<=a[1]?'#d34412':''
+ q('#dims').setAttribute('d','M'+(250-x)+' 57V34v9h'+2*x+'v-9 23')
+ q('#size').setAttribute('d','M'+(250-y)+' 298v20-9h'+2*y+'v9-20')
+ q('#opening').textContent='Проезд '+met(width);q('#bodywidth').textContent=a[0]+' / '+met(a[1])
+ q('#params').textContent=dims()
+ q('#rows').innerHTML=models.map(([name,b,h],i)=>{
+   const why=problems[i],chosen=i===selected
+   return `<article class="${chosen?'chosen':''}"><small>0${i+1} / ${why.length?'Вне отбора':chosen?'Выбрана':'В отборе'}</small><svg viewBox="90 15 320 290" aria-hidden="true"><g fill="#faf8ef" stroke="#242821" stroke-width="2.5" transform="translate(250 288) scale(${b/2000}) translate(-250 -288)"><use href="#m${i}"/></g></svg><h3>${name}</h3><p>Ширина ${met(b)} · глубина до ${met(h)}</p><b>от 16 000 ₽ / смена</b>${why.length?'<div class="reason">'+why.join(' · ')+'</div>':'<button data-index="'+i+'">'+(chosen?'Рассчитать':'Выбрать')+' ↘</button>'}</article>`
+ }).join('')
+ quote()
 }
-w.oninput=d.oninput=update;update()
-q('#compare').onclick=()=>q('dialog').showModal()
+q('#rows').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ selected=Number(b.dataset.index);manual=true;update()
+ q('#estimate').scrollIntoView();q('#plus').focus({preventScroll:true})
+}
+function quote(){
+ const chosen=models[selected],amount=money(16000*shifts),unit=shifts===1?'смена':shifts<5?'смены':'смен'
+ q('#minus').disabled=shifts===1;q('#plus').disabled=shifts===7
+ q('#shifts').textContent=shifts+' '+unit
+ q('#days').innerHTML=Array.from({length:7},(_,i)=>'<button aria-label="Смен — '+(i+1)+'" class="'+(i<shifts?'on':'')+'">'+(i+1)+'</button>').join('')
+ q('#digger').style.transform='translate('+(178+58*(shifts-1))+'px,176px)'
+ q('#trench').style.transform='scaleX('+((49+58*(shifts-1))/348)+')'
+ q('#sun').style.left=8+shifts*10+'%';q('#sun').style.top=9+(shifts-4)**2*3+'%'
+ q('#sky').style.backgroundColor='hsl('+(42-shifts*2)+' 89% '+(81-shifts*4)+'%)'
+ q('#picked').textContent=chosen?chosen[0]:'Ручной подбор'
+ q('#bill').innerHTML='<p>'+dims()+'</p><p>'+shifts*8+' моточасов'+(chosen?' · '+shifts+' × 16 000 ₽':'')+'</p><p>Доставка по запросу</p><strong>'+(chosen?'от '+amount:'Цена по запросу')+'</strong>'
+ q('#demo').textContent=chosen?'Показать заявку ↗':'Запрос на подбор ↗'
+}
+function change(n){
+ shifts=Math.min(7,Math.max(1,n));quote()
+ animate(q('#bill strong'),[{opacity:.1,transform:'translateY(10px)'},{opacity:1,transform:'none'}],260)
+ animate(q('#arm'),[{transform:'rotate(0)'},{transform:'rotate(23deg)'},{transform:'rotate(0)'}],660)
+}
+q('#days').onclick=e=>{if(e.target.matches('button')){change(+e.target.textContent);q('#days').children[shifts-1].focus({preventScroll:true})}}
+q('#minus').onclick=()=>change(shifts-1);q('#plus').onclick=()=>change(shifts+1)
+q('#demo').onclick=()=>{
+ q('#copy').textContent='Скопировать заявку'
+ q('#chat').textContent=['Демо · аренда мини-экскаватора',q('#picked').textContent,dims(),shifts*8+' моточасов',selected<0?'Уточните подходящую модель и цену.':'Аренда от '+money(shifts*16000),'Уточнить адрес, дату, условия въезда и доставку.'].join('\n')
+ q('dialog').showModal()
+}
+q('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(q('#chat').textContent);q('#copy').textContent='Заявка скопирована'}
+ catch{const r=document.createRange();r.selectNodeContents(q('#chat'));getSelection().removeAllRanges();getSelection().addRange(r);q('#copy').textContent='Выделено для копирования'}
+}
+w.oninput=d.oninput=()=>{manual=false;update()};update()

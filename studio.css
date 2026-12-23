@@ -161,3 +161,8 @@ dialog::backdrop{background:#120c17a8}
 .follow dl{margin-bottom:8px}
 .follow dt{overflow-wrap:anywhere}
 }
+
+.showcase.excavator{background:radial-gradient(ellipse at 50% 90%,#fff3c8,#ffce58 62%,#f6b733)}
+#excavator{scroll-margin-top:0}
+.route{display:inline-block;margin-top:14px;font-weight:650;color:#873819;text-decoration:underline;text-underline-offset:4px}
+.route:hover{color:#502012}

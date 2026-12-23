@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>От объявления до заявки · Владимир Воробьев</title>
+<link rel="stylesheet" href="demo.css?v=1">
+<body><header><a href="../#excavator">← К проекту</a><small>Демо / 01 из 03</small></header>
+<main><div><h1>От объявления<br>до заявки</h1>
+<p>Выберите запрос клиента и откройте объявление. На сайте подберите машину и укажите число смен. В конце увидите, что получит диспетчер в Telegram.</p>
+<ol><li>Объявление</li><li>Расчёт</li><li>Telegram</li></ol></div>
+<section><small>Запрос клиента</small><div class="tabs"><button aria-pressed="true">Узкий въезд</button><button aria-pressed="false">Глубокая траншея</button></div>
+<div class="query"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span></span></div>
+<a id="ad" aria-live="polite"><small>Мирспецтехники · Макет объявления</small><h2></h2><p></p><b>Подобрать технику ↗</b></a>
+</section></main>
+<footer>Неофициальный концепт · Реклама не запущена. Бот работает в деморежиме, сообщения не отправляются.</footer>
+<script>
+const entries=[
+['мини-экскаватор для узкого двора','Пройдёт ли мини-экскаватор в ваши ворота?','Задайте ширину въезда. Сравните размеры машин и рассчитайте аренду с оператором.','gate'],
+['экскаватор для траншеи 3,5 м','Мини-экскаватор для глубокой траншеи','Проверьте на чертеже, достанет ли ковш до нужной глубины. Посчитайте стоимость смены.','dig']]
+const buttons=[...document.querySelectorAll('button')]
+function show(i){
+const [query,title,copy,tag]=entries[i]
+buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+document.querySelector('.query span').textContent=query
+const ad=document.querySelector('#ad')
+ad.querySelector('h2').textContent=title
+ad.querySelector('p').textContent=copy
+ad.href='./?utm_source=yandex&utm_medium=cpc&utm_campaign=mini_spb&utm_content='+tag+'#pick'
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></body></html>

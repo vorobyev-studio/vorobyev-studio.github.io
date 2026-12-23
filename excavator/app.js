@@ -22,16 +22,24 @@ function viewDepth(on){
  cutaway.classList.toggle('away',!on)
  front.setAttribute('aria-hidden',String(on))
  cutaway.setAttribute('aria-hidden',String(!on))
- q('#face').setAttribute('aria-pressed',String(!on))
- q('#side').setAttribute('aria-pressed',String(on))
+ q('figcaption').textContent=on?'Траншея':'Въезд'
  q('#question').textContent=on?'Хватит глубины?':'Пройдёт в ворота?'
 }
 for(const slider of [w,d]){
  for(const trigger of ['focus','pointerdown','input'])slider.addEventListener(trigger,()=>viewDepth(slider===d))
 }
-q('#face').onclick=()=>viewDepth(false)
-q('#side').onclick=()=>viewDepth(true)
-viewDepth(false)
+
+const tags=new URLSearchParams(location.search)
+const campaign=tags.get('utm_campaign')==='mini_spb' && tags.get('utm_source')==='yandex' && tags.get('utm_medium')==='cpc' && ['gate','dig'].includes(tags.get('utm_content')) ? tags.get('utm_content') : null
+if(campaign){
+ const deep=campaign==='dig'
+ w.value=deep?220:155
+ d.value=deep?350:240
+ q('#campaign').hidden=false
+ q('#campaign p').textContent=(deep?'Траншея глубиной 3,5 м. ':'Въезд шириной 1,55 м. ')+'Проверьте размеры, выберите машину и укажите число смен. Затем нажмите «Показать заявку».'
+ q('dialog small').textContent='Telegram · Демо / 03 из 03'
+}
+viewDepth(campaign==='dig')
 function trenchView(depth,model,idx){
  const max=model[2],bottom=149+depth*.036,bound=149+max*.036,stop=Math.min(bottom,bound)
  const attr=(s,key,val)=>q('#'+s).setAttribute(key,val)
@@ -124,6 +132,12 @@ q('#minus').onclick=()=>change(shifts-1);q('#plus').onclick=()=>change(shifts+1)
 q('#demo').onclick=()=>{
  q('#copy').textContent='Скопировать заявку'
  q('#chat').textContent=['Демо · аренда мини-экскаватора',q('#picked').textContent,dims(),shifts*8+' моточасов',selected<0?'Уточните подходящую модель и цену.':'Демотариф · '+money(shifts*models[selected][3]),'Уточнить адрес, дату, условия въезда и доставку.'].join('\n')
+ if(campaign){
+   q('#chat').textContent+='\n\nИсточник · Яндекс Директ (демо)\nОбъявление · '+(campaign==='dig'?'Глубокая траншея':'Узкий въезд')
+   q('#botActions').hidden=false
+   q('#take').hidden=false
+   q('#reply').hidden=true
+ }
  q('dialog').showModal()
 }
 q('#copy').onclick=async()=>{
@@ -131,3 +145,9 @@ q('#copy').onclick=async()=>{
  catch{const r=document.createRange();r.selectNodeContents(q('#chat'));getSelection().removeAllRanges();getSelection().addRange(r);q('#copy').textContent='Выделено для копирования'}
 }
 w.oninput=d.oninput=()=>{manual=false;update()};update()
+
+q('#take').onclick=()=>{
+ q('#take').hidden=true
+ q('#reply').textContent='Заявка в работе. Бот отметил, что вы взяли её на себя. В демо уведомления не отправляются.'
+ q('#reply').hidden=false
+}

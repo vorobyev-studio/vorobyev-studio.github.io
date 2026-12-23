@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Мирспецтехники — подбор мини-экскаватора | Концепт</title>
-<link rel="stylesheet" href="style.css?v=2.2">
+<link rel="stylesheet" href="style.css?v=2.3">
 <body><div id="intro"><div class="stage">
 <div class="art"><img src="hero.png?v=2.2" width="1672" height="941" alt="Жёлтый мини-экскаватор на строительной площадке" fetchpriority="high">
 <svg viewBox="0 0 1672 941" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
@@ -16,7 +16,7 @@
 <div class="lead"><small>Мини-экскаваторы с оператором</small><h1>Аренда<br>техники</h1><p>Подберём машину под ширину<br>въезда и глубину траншеи.</p><a class="btn" href="#pick">Подобрать технику <b>↘</b></a></div>
 <div class="bottom"><span>01 &nbsp; / &nbsp; 04</span><div><i></i></div><a href="#pick">К подбору ↓</a></div></div></div>
 <main id="pick"><div class="line"><b class="brand"><i></i>Мирспецтехники</b><a href="#intro">В начало ↑</a></div>
-<div class="pair"><div><small>02 / Подбор техники</small><h2 id="question">Пройдёт в&nbsp;ворота?</h2>
+<div id="campaign" hidden><a href="demo.html">← К объявлениям</a><small>Демо / 02 из 03</small><p></p></div><div class="pair"><div><small>02 / Подбор техники</small><h2 id="question">Пройдёт в&nbsp;ворота?</h2>
 <label>Ширина въезда <output id="wo"></output><input aria-label="Ширина въезда" id="w" type="range" min="120" max="280" step="5" value="180"></label>
 <label>Глубина траншеи <output id="do"></output><input aria-label="Глубина траншеи" id="d" type="range" min="100" max="420" step="10" value="300"></label>
 </div><figure>
@@ -72,7 +72,7 @@
 <g stroke="#bd340d" fill="none" stroke-width="2"><path id="depthline"/><path id="limit" stroke-dasharray="6 4"/></g>
 <g font-family="monospace" font-size="18" fill="#a5340d"><text id="diglabel" text-anchor="middle" x="250" y="339"/><text id="depthvalue" text-anchor="middle"/><text id="limitvalue" text-anchor="middle"/></g>
 </svg>
-<figcaption><button id="face">Въезд</button><button id="side">Траншея</button></figcaption></figure></div>
+<figcaption>Въезд</figcaption></figure></div>
 <div class="result"><div aria-live="polite"><small id="status"></small><h3 id="name"></h3></div><a class="btn" href="#fleet">Сравнить модели ↓</a></div>
 <p class="note" id="advice"></p>
 <section id="fleet"><small>03 / Каталог</small><h2>Три машины</h2><p id="params"></p><p class="rates">Демотарифы за 8 моточасов. Доставка отдельно.</p><div id="rows"></div>
@@ -83,6 +83,6 @@
 <div class="track" aria-hidden="true"><div id="sky"><span id="sun"></span><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice"><path fill="#242b2b" opacity=".19" d="M0 166l54-28 37 10 92-41 139 40 95-32 89 17 94-54v122H0Z"/><path fill="#191d1b" d="M0 179l83-8 61 12 169-10 110 9 134-13 43 2v29H0Z"/><path id="trench" d="M0 166H348L334 191H0Z" fill="#ad672d"/><g id="digger"><rect x="-45" y="-16" width="93" height="19" rx="9"/><path d="M-39-19v-25h34v-34h32l6 59z M0-72h22l3 28H0z" fill-rule="evenodd"/><g id="arm"><path d="M-21-26l-31-65-57-17-37 75 10 5 35-65 41 13 22 58z"/><path d="M-143-36l-9 20q10 18 42 13l-21-13 1-13z"/></g></g></svg></div></div>
 <div id="days"></div><p class="note">Одна смена — 8 моточасов. Доступность техники и стоимость доставки по адресу уточнит диспетчер.</p><a href="#fleet">↑ К моделям</a></div>
 <div class="ticket"><small>Расчёт по демотарифу</small><h3 id="picked"></h3><div id="bill" aria-live="polite"></div><button id="demo"></button><p class="note">Демо Telegram. Данные останутся на этом устройстве.</p></div></div></section>
-<footer>Неофициальный концепт Владимира Воробьева. Цены условные. Фотография создана с помощью ИИ. Заявки не отправляются. <a href="https://mirspectehniki.com/">Характеристики техники ↗</a></footer>
-</main><dialog aria-labelledby="dialogtitle"><form method="dialog"><button aria-label="Закрыть">×</button></form><small>Демо / Telegram</small><h3 id="dialogtitle">Чат диспетчера</h3><div id="chat"></div><button id="copy">Скопировать заявку</button></dialog>
-<script src="app.js?v=2.2"></script></body></html>
+<footer><a class="back" href="../#excavator">← В портфолио Владимира Воробьева</a>Неофициальный концепт Владимира Воробьева. Цены условные. Фотография создана с помощью ИИ. Заявки не отправляются. <a href="https://mirspectehniki.com/">Характеристики техники ↗</a></footer>
+</main><dialog aria-labelledby="dialogtitle"><form method="dialog"><button aria-label="Закрыть">×</button></form><small>Демо / Telegram</small><h3 id="dialogtitle">Чат диспетчера</h3><div id="chat"></div><div id="botActions" hidden><button id="take">Взять в работу</button><p id="reply" role="status" hidden></p></div><button id="copy">Скопировать заявку</button><div class="return"><a href="demo.html">К объявлениям</a><a href="../#excavator">В портфолио ↗</a></div></dialog>
+<script src="app.js?v=2.3"></script></body></html>

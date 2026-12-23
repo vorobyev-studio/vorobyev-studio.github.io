@@ -54,3 +54,15 @@ dialog{background:#e5eff3}dialog form button{background:transparent}
 #trench{transform-origin:0 180px;transition:transform .55s ease-in-out}
 @media(prefers-reduced-motion:reduce){#trench{transition:none}}
 @media(max-width:480px){.pair h2{font-size:clamp(34px,10.6vw,48px)}}
+
+figure{position:relative;display:grid;grid-template-columns:100%;align-items:center}
+figure svg{grid-area:1/1;transition:opacity .16s}
+figure svg.away{opacity:0;pointer-events:none}
+figcaption{display:flex;justify-self:center;gap:3px;padding:4px;background:#e6e3d8;margin:6px 0}
+figcaption button{background:transparent;padding:10px 19px;font-size:15px}
+figcaption button[aria-pressed=true]{background:#20241f;color:#fff}
+#params{margin-bottom:6px}.rates{color:#d7d6ca;font-size:15px}
+#question{font-size:clamp(54px,6.6vw,112px)}
+@media(max-aspect-ratio:11/10),(max-width:760px){#question{font-size:min(9.7vw,64px)}figure svg{max-height:31svh}}
+@media(prefers-reduced-motion:reduce){figure svg{transition:none}}
+output{text-transform:none}

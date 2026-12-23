@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Мирспецтехники — подбор мини-экскаватора | Концепт</title>
-<link rel="stylesheet" href="style.css?v=2.1">
+<link rel="stylesheet" href="style.css?v=2.2">
 <body><div id="intro"><div class="stage">
-<div class="art"><img src="hero.png" width="1672" height="941" alt="Жёлтый мини-экскаватор на строительной площадке" fetchpriority="high">
+<div class="art"><img src="hero.png?v=2.2" width="1672" height="941" alt="Жёлтый мини-экскаватор на строительной площадке" fetchpriority="high">
 <svg viewBox="0 0 1672 941" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
 <defs><g id="roller"><circle r="28"/><circle r="21"/><circle r="8"/></g><g id="wheel"><circle r="54"/><circle r="44"/><circle r="26"/><circle r="14"/></g></defs>
 <path d="M624 487L655 211Q651 205 668 184L735 109Q756 95 760 120L753 173L771 186L989 209L1004 184L1030 198L1175 511L1191 553L1107 563L1016 328L974 318L955 283L765 233Z M633 446L720 236L719 201Q724 174 751 176M665 223L691 228L637 391M640 386L692 268M717 227L669 362M653 351L684 281M668 225L598 359L616 365L678 241M602 359L574 406L583 411L610 362M759 119L832 141L836 134L995 182L988 202L827 158L832 141M762 129L829 150M748 192L988 221Q1035 225 1060 271L1154 501M984 323L1030 425L1020 430L1074 562L1109 585L1116 562L1054 416L1040 424L1000 325M994 328L1035 423M1006 310L1126 520M1110 585L1138 506L1171 511L1185 554H1153V593H1114Z"/>
@@ -16,9 +16,9 @@
 <div class="lead"><small>Мини-экскаваторы с оператором</small><h1>Аренда<br>техники</h1><p>Подберём машину под ширину<br>въезда и глубину траншеи.</p><a class="btn" href="#pick">Подобрать технику <b>↘</b></a></div>
 <div class="bottom"><span>01 &nbsp; / &nbsp; 04</span><div><i></i></div><a href="#pick">К подбору ↓</a></div></div></div>
 <main id="pick"><div class="line"><b class="brand"><i></i>Мирспецтехники</b><a href="#intro">В начало ↑</a></div>
-<div class="pair"><div><small>02 / Подбор техники</small><h2>Пройдёт <br>в&nbsp;ворота?</h2>
-<label>Ширина въезда <output id="wo"></output><input id="w" type="range" min="120" max="280" step="5" value="180"></label>
-<label>Глубина траншеи <output id="do"></output><input id="d" type="range" min="100" max="420" step="10" value="300"></label>
+<div class="pair"><div><small>02 / Подбор техники</small><h2 id="question">Пройдёт в&nbsp;ворота?</h2>
+<label>Ширина въезда <output id="wo"></output><input aria-label="Ширина въезда" id="w" type="range" min="120" max="280" step="5" value="180"></label>
+<label>Глубина траншеи <output id="do"></output><input aria-label="Глубина траншеи" id="d" type="range" min="100" max="420" step="10" value="300"></label>
 </div><figure>
 <svg viewBox="0 0 500 350" role="img" aria-label="Схема проёма и машины спереди">
 <defs><pattern id="t" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 4H8" stroke="#f8f6ea" stroke-width="2"/></pattern></defs>
@@ -48,17 +48,41 @@
 <path d="M146 242h208v38H146zM146 272h208M154 247v20m192-20v20M188 242v30m124-30v30"/>
 </g></defs>
 <g id="machine"><use href="#m1"/></g></g>
-<g stroke="#e4481c" stroke-width="1.5" fill="none"><path id="dims"/><path id="size"/></g><g font-family="monospace" font-size="16" text-anchor="middle" fill="#bd340d"><text id="opening" x="250" y="26"/><text id="bodywidth" x="250" y="339"/></g></svg></figure></div>
+<g stroke="#e4481c" stroke-width="1.5" fill="none"><path id="dims"/><path id="size"/></g><g font-family="monospace" font-size="16" text-anchor="middle" fill="#bd340d"><text id="opening" x="250" y="26"/><text id="bodywidth" x="250" y="339"/></g></svg><svg id="dig" viewBox="0 0 500 350" role="img" aria-label="Разрез траншеи">
+<defs>
+<pattern id="soil" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#42473b" opacity=".29" stroke-width="1.5"/></pattern>
+<pattern id="gap" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#d64b13" stroke-width="3"/></pattern>
+</defs>
+<g stroke="#252921" stroke-width="2.5" fill="#faf8ef" stroke-linejoin="round">
+<path id="earth" fill="url(#soil)" stroke="none"/>
+<path id="gapfill" fill="url(#gap)" stroke="none"/>
+<path id="cut" fill="none"/>
+<g id="chassis">
+<rect x="270" y="118" width="202" height="30" rx="15" fill="#373b36"/><rect x="276" y="123" width="190" height="20" rx="10"/>
+<path d="M289 128h161v10H289zM332 118v-9h78v9zM276 138l-20-4-8-12-5 25h13l2-7 19 5z"/>
+<circle cx="288" cy="133" r="8"/><circle cx="454" cy="133" r="8"/>
+<path d="M299 110V90h19l10-53q3-13 18-13h56q12 0 12 13v24h25q22 0 22 23v26z"/>
+<path fill="#d2d7cf" d="M327 90l9-51q1-7 10-7h30v58zM384 32h20v42h-20z"/>
+<path d="M337 90l8-40m-14 5h45m-26 35V74h12l4-21h7v37zM302 99h158M423 74h27m-27 6h27m-27 6h27M402 74l-18 17h-57"/>
+</g>
+<g id="boom"><path fill="#f65321" d="M0-10L70-24 130-8 130 8 68-4 0 10Z"/><path d="M3-14L70-30 71-23 4-8zM21 2l66-9 1 4-67 10z"/><circle r="8"/></g>
+<g id="stick"><path fill="#f65321" d="M-17-10H35L145-4V5L8 11H-17Z"/><path d="M8-11L112-8V-14L8-18Z"/><circle r="7"/><path d="M113-12l22 16 10-4" fill="none"/></g>
+<g id="scoop"><path fill="#353a35" d="M-6-4L-24 0Q-25 16-6 16H24L7 6 6-4Z"/><circle r="4"/></g>
+</g>
+<g stroke="#bd340d" fill="none" stroke-width="2"><path id="depthline"/><path id="limit" stroke-dasharray="6 4"/></g>
+<g font-family="monospace" font-size="18" fill="#a5340d"><text id="diglabel" text-anchor="middle" x="250" y="339"/><text id="depthvalue" text-anchor="middle"/><text id="limitvalue" text-anchor="middle"/></g>
+</svg>
+<figcaption><button id="face">Въезд</button><button id="side">Траншея</button></figcaption></figure></div>
 <div class="result"><div aria-live="polite"><small id="status"></small><h3 id="name"></h3></div><a class="btn" href="#fleet">Сравнить модели ↓</a></div>
 <p class="note" id="advice"></p>
-<section id="fleet"><small>03 / Каталог</small><h2>Три машины</h2><p id="params"></p><div id="rows"></div>
+<section id="fleet"><small>03 / Каталог</small><h2>Три машины</h2><p id="params"></p><p class="rates">Демотарифы за 8 моточасов. Доставка отдельно.</p><div id="rows"></div>
 <p class="note">Схемы условные. Для предварительного отбора учитываем ширину машины и предельную глубину. Запас для манёвра, высоту въезда и условия работ проверяет специалист.</p>
 <a href="#pick">↑ Изменить параметры</a></section>
 <section id="estimate"><small>04 / Расчёт аренды</small><h2>Сколько смен?</h2>
 <div class="quote"><div><div class="step"><button id="minus" aria-label="Убрать смену">−</button><strong id="shifts"></strong><button id="plus" aria-label="Добавить смену">+</button></div>
 <div class="track" aria-hidden="true"><div id="sky"><span id="sun"></span><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice"><path fill="#242b2b" opacity=".19" d="M0 166l54-28 37 10 92-41 139 40 95-32 89 17 94-54v122H0Z"/><path fill="#191d1b" d="M0 179l83-8 61 12 169-10 110 9 134-13 43 2v29H0Z"/><path id="trench" d="M0 166H348L334 191H0Z" fill="#ad672d"/><g id="digger"><rect x="-45" y="-16" width="93" height="19" rx="9"/><path d="M-39-19v-25h34v-34h32l6 59z M0-72h22l3 28H0z" fill-rule="evenodd"/><g id="arm"><path d="M-21-26l-31-65-57-17-37 75 10 5 35-65 41 13 22 58z"/><path d="M-143-36l-9 20q10 18 42 13l-21-13 1-13z"/></g></g></svg></div></div>
 <div id="days"></div><p class="note">Одна смена — 8 моточасов. Доступность техники и стоимость доставки по адресу уточнит диспетчер.</p><a href="#fleet">↑ К моделям</a></div>
-<div class="ticket"><small>Предварительный расчёт</small><h3 id="picked"></h3><div id="bill" aria-live="polite"></div><button id="demo"></button><p class="note">Демо Telegram. Данные останутся на этом устройстве.</p></div></div></section>
-<footer>Неофициальный концепт Владимира Воробьева. Фотография создана с помощью ИИ. Заявки не отправляются. <a href="https://mirspectehniki.com/">Источник данных ↗</a></footer>
+<div class="ticket"><small>Расчёт по демотарифу</small><h3 id="picked"></h3><div id="bill" aria-live="polite"></div><button id="demo"></button><p class="note">Демо Telegram. Данные останутся на этом устройстве.</p></div></div></section>
+<footer>Неофициальный концепт Владимира Воробьева. Цены условные. Фотография создана с помощью ИИ. Заявки не отправляются. <a href="https://mirspectehniki.com/">Характеристики техники ↗</a></footer>
 </main><dialog aria-labelledby="dialogtitle"><form method="dialog"><button aria-label="Закрыть">×</button></form><small>Демо / Telegram</small><h3 id="dialogtitle">Чат диспетчера</h3><div id="chat"></div><button id="copy">Скопировать заявку</button></dialog>
-<script src="app.js?v=2.1"></script></body></html>
+<script src="app.js?v=2.2"></script></body></html>
